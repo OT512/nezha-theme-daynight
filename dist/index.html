@@ -1,48 +1,84 @@
 <!doctype html>
 <html lang="zh-CN">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>estate 监控</title>
-<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f405a'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fbb142' font-family='sans-serif'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/main.css?v20261231">
-<link rel="stylesheet" href="css/additions.css?v20261231">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>estate 监控</title>
+    <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f405a'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fbb142' font-family='sans-serif'%3EN%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="css/main.css?v0212">
+    <link href="https://cdn.staticfile.org/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/additions.css?v0212">
+
+    <script src="https://cdn.staticfile.org/sweetalert2/11.4.4/sweetalert2.all.min.js"></script>
 </head>
+
 <body data-theme="light" data-gridlist="grid">
-<header>
-  <div class="nav-bar">
-    <div class="logo"><a id="site-name" href="#/">estate 监控</a></div>
-    <nav class="nav-menu"><ul><li><a id="admin-link" href="/dashboard">管理后台</a></li></ul></nav>
-  </div>
-</header>
+    <header>
+        <section class="nav-bar clearfix">
+            <figure class="logo">
+                <a href="/">
+                    <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#2f405a"/><text x="16" y="22" font-size="16" text-anchor="middle" fill="#fbb142" font-family="sans-serif">N</text></svg>
+                </a>
+                <a href="/" id="site-brand">estate 监控</a>
+            </figure>
+            <div class="icon-container">
+                <div class="row cf">
+                    <div class="three col">
+                        <div class="hamburger" id="hamburger-icon"><span class="line"></span><span
+                                class="line"></span><span class="line"></span></div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="/">首页</a></li>
+                    <li><a href="/dashboard">管理后台</a></li>
+                </ul>
+            </nav>
+        </section>
+    </header>
 
-<div id="login-required" hidden>
-  <p>当前站点已开启强制登录，登录后即可加载监控数据。</p>
-  <p><a class="btn-login" href="/dashboard">登录</a></p>
-</div>
+    <main>
+        <div id="login-required" hidden>
+            <p>当前站点已开启强制登录，登录后即可加载监控数据。<a href="/dashboard">登录</a></p>
+        </div>
+        <div id="app"></div>
 
-<div id="app" hidden></div>
+        <div class="sidebar-container">
+            <ul>
+                <li><i class="fas fa-sun" title="日间模式"></i><span>日间模式</span></li>
+                <li><i class="fas fa-moon" title="夜间模式"></i><span>夜间模式</span></li>
+                <li><i class="fas fa-th" title="网格布局"></i><span>网格布局</span></li>
+                <li><i class="fas fa-list-ul" title="列表布局"></i><span>列表布局</span></li>
+            </ul>
+        </div>
+    </main>
 
-<div class="sidebar-container">
-  <ul>
-    <li title="日间模式"><i class="fas">☀</i><span>日间</span></li>
-    <li title="夜间模式"><i class="fas">☾</i><span>夜间</span></li>
-    <li title="卡片视图"><i class="fas">▦</i><span>卡片</span></li>
-    <li title="列表视图"><i class="fas">☰</i><span>列表</span></li>
-  </ul>
-</div>
+    <section class="dark-light-toggle">
+        <label class="switcher">
+            <input type="checkbox" name="theme" id="dark-light" />
+            <div>
+                <i class="fas fa-adjust"></i>
+            </div>
+        </label>
+    </section>
 
-<div class="dark-light-toggle">
-  <div class="switcher"><input type="checkbox" name="theme" id="dark-light"><div><i class="fa-adjust">◑</i></div></div>
-</div>
+    <!-- Back to top button -->
+    <a id="back-to-top"></a>
 
-<div id="back-to-top"></div>
+    <footer>
+        <div class="footer-container">
+            <div><a href="https://github.com/nezhahq/nezha" target="_blank" rel="noopener">Powered by 哪吒监控 · v2.13.0</a>
+                <p>&copy; <span id="copyright-date"></span> · <a href="https://github.com/OT512/nezha-theme-daynight" target="_blank" rel="noopener">Theme: DayNight（v0 经典主题移植）· 原设计 Jackie Sung</a>
+                </p>
+            </div>
+        </div>
+    </footer>
 
-<footer><div class="footer-container">
-  <p><span id="footer-site">estate 监控</span> · Powered by <a href="https://nezha.wiki" target="_blank" rel="noopener">Nezha</a></p>
-  <p>Theme: DayNight（哪吒 v0 经典主题的 v2 移植版）· <span id="footer-count"></span></p>
-</div></footer>
-
-<script src="js/main.js?v20261231"></script>
+    <script src="js/main.js?v0212"></script>
 </body>
+
 </html>
