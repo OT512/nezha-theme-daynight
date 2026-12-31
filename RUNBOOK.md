@@ -31,3 +31,9 @@
 - GeoIP 仅国家级：旗帜/位置按面板 geoip 数据显示；面板 geoip 为空的机器（如近期重启过的）位置显示 "-"，等 agent IP 上报周期补全。
 - 主题无构建链（纯静态），改完文件即生效，无需 npm。
 - **面板升级/重启不影响本主题**（nginx 静态直供与面板进程解耦）。
+
+## 部署方式更新（2026-12-31 标准化）
+
+- **两仓已转公开**，部署走**面板标准机制**：管理后台→设置→前端管理→用户前端→仓库 `https://github.com/OT512/nezha-theme-daynight`→读取发布版本→安装→激活。
+- 面板客户端不走代理且 github.com 被墙——面板的 release 取件源=GZ 自托管端点 `https://stat.gethost.online/nzthemes/repos/OT512/nezha-theme-daynight`（nginx 静态，勿删；新版本发布后更新该目录下 releases/tags/<tag> 与 dist.zip 即可）。
+- ~~nginx 直供~~（2026-12-25→12-31 的过渡架构）已还原：vhost `location /` 恢复面板反代。
