@@ -1,0 +1,60 @@
+/* additions.css — DayNight v2 移植版增量样式【自开发修改·2026-12-31·v0 主题无此内容：
+   图标字体回退（v0 依赖 Font Awesome 5，移植版用 Unicode 字形）、强制登录横幅、页脚微调】 */
+.fas, .fa-adjust {
+  font-style: normal;
+  font-family: inherit;
+  line-height: 1;
+  user-select: none;
+}
+.sidebar-container ul li .fas {
+  display: inline-block;
+}
+
+#login-required {
+  max-width: 520px;
+  margin: 4em auto;
+  padding: 2em 2.4em;
+  background-color: #f1f1f2;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.24);
+  font-size: 1.05em;
+  line-height: 1.9;
+  color: #444;
+}
+#login-required[hidden] { display: none; }
+#login-required .btn-login {
+  display: inline-block;
+  margin-top: .4em;
+  padding: .5em 1.8em;
+  border-radius: 5px;
+  background-color: #124b8c;
+  color: #fff;
+  font-weight: bold;
+}
+#login-required .btn-login:hover { background-color: #0d3a6e; }
+body[data-theme=dark] #login-required {
+  background-color: #1e1e1e;
+  color: #e1e1e1;
+  border-color: rgba(255,255,255,.1);
+}
+
+.state-offline { background-color: #ef4b4c; border-radius: 4px; }
+
+footer .footer-container a { text-decoration: underline; }
+#footer-count { opacity: .8; }
+
+/* 离线卡片整体变灰（对照 nazhua 行为） */
+.server-info-container.is-offline { opacity: .55; }
+/* 进度条高度（v0 依赖面板全局 semantic-ui 样式，移植版自带） */
+.info-body .ui.progress {
+  height: 1.7em;
+  overflow: hidden;
+}
+.info-body .ui.progress .progress-bar {
+  height: 100%;
+}
+/* 下载/上传标签（v0 css 的 content 里是 FA 箭头字形，无字体时显示方框——改纯文本） */
+.info-body ul li:nth-child(10):before { content: "下载"; font-family: inherit !important; font-weight: bold; }
+.info-body ul li:nth-child(11):before { content: "上传"; font-family: inherit !important; font-weight: bold; }
+#back-to-top:after { content: "▲"; font-family: inherit; }
